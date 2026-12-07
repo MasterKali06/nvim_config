@@ -65,6 +65,7 @@ return {
     config = function()
       require("conform").setup({
         formatters_by_ft = {
+          css = {"prettier"},
           javascript = { "prettier" },
           javascriptreact = { "prettier" },
           typescript = { "prettier" },
@@ -88,7 +89,7 @@ return {
         javascriptreact = { "eslint" },
         typescript = { "eslint" },
         typescriptreact = { "eslint" },
-        python = { "pylint" },
+        python = { "ruff" },
         go = { "golangcilint" },
       }
 

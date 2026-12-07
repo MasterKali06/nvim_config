@@ -1,16 +1,16 @@
 return {
-  {
-    "xiantang/darcula-dark.nvim",
-    config = function()
-      require("darcula").setup({
-        override = function(c)
-          return {
-            -- dark = "#10111a"
-          }
-        end
-      })
-    end
-  },
+  -- {
+  --   "xiantang/darcula-dark.nvim",
+  --   config = function()
+  --     require("darcula").setup({
+  --       override = function(c)
+  --         return {
+  --           -- dark = "#10111a"
+  --         }
+  --       end
+  --     })
+  --   end
+  -- },
   -- {
   --   "mhartington/oceanic-next",
   --   lazy = false,    -- load during startup (recommended for colorschemes)
@@ -48,14 +48,36 @@ return {
   --     vim.cmd('colorscheme iceberg')
   --   end,
   -- }
-  -- {
-  --   'kungfusheep/mfd.nvim',
-  --   lazy = false,
-  --   priority = 1000,
-  --   config = function()
-  --     vim.cmd('colorscheme mfd-mono')
-  --   end,
-  -- },
+{
+  'kungfusheep/mfd.nvim',
+  lazy = false,
+  priority = 1000,
+  config = function()
+    vim.cmd('colorscheme mfd-lumon')
+
+    local hl = vim.api.nvim_set_hl
+
+    local string_color = '#5AD8AA'
+
+    hl(0, 'String',  { fg = string_color })
+    hl(0, '@string', { fg = string_color })
+
+    local func = '#D8AA5A'
+
+    -- definitions
+    hl(0, '@function',           { fg = func, bold = true })
+    hl(0, '@method',             { fg = func, bold = true })
+    hl(0, '@constructor',        { fg = func, bold = true })
+
+    -- calls
+    hl(0, '@function.call',      { fg = func })
+    hl(0, '@method.call',        { fg = func })
+
+    -- LSP
+    hl(0, '@lsp.type.function',  { fg = func, bold = true })
+    hl(0, '@lsp.type.method',    { fg = func, bold = true })
+  end,
+}
   -- {
   --   "armannikoyan/rusty",
   --   lazy = false,
@@ -156,7 +178,7 @@ return {
   --   priority = 1000,
   --   config = function()
   --     vim.opt.cursorline = true
-  --     vim.o.background = "light"
+  --     vim.o.background = "dark"
   --
   --     vim.cmd.colorscheme("gruvbox")
   --   end,
